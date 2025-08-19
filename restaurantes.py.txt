@@ -1,0 +1,39 @@
+def cargar_restaurantes(ruta_archivo:str)->dict:
+
+restaurantes={}
+archivo open(ruta_archivo)
+titulos=archivo.readline().split(",")
+print(titulos)
+
+linea=archivo.readline()
+while len(lines)> 0:
+    datos = linea.split (",")
+    state = datos[6]
+    restaurante = {}
+    restaurante ["name"]=datos[0]
+    restaurante ["category"]=datos[1]
+    restaurante ["rating"]=datos[2]
+    restaurante ["latitude"]=datos[3]
+    restaurante ["longitude"]=datos[4]
+    restaurante ["city"]=datos[5]
+    restaurante ["price"]=datos[7]
+    restaurante ["review_count"]=datos[8]
+    restaurante ["delivery"]=datos[9]
+    restaurante ["addres"]=datos[10]
+
+    restaurantes[state]=restaurante
+    linea = archivo.readline()
+
+archivo.close()
+return (restaurantes)
+
+
+archivo = input("Ingrese el nombre del archivo de datos o presione Enter si su archivo se llama restaurantes.csv: ")
+if archivo == "":
+    archivo = "restaurantes.csv"
+estados = cargar_restaurantes(archivo)
+print("\nDatos cargados exitosamente.\n")
+ 
+ 
+
+    
